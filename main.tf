@@ -30,5 +30,14 @@ resource "aws_paymentcryptography_key" "paymentcryptography_keys" {
       key_usage = key_attributes.value.key_usage
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

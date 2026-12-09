@@ -23,6 +23,10 @@ Optional:
             - verify (optional)
             - wrap (optional)
         - key_usage (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -48,6 +52,11 @@ EOT
       })))
       key_usage = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
